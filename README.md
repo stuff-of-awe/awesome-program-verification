@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # Awesome Program Verification
 
 A field guide to checking the behaviour of real programs against explicit contracts. Choose a tool by the language of your code and the question you want answered.
@@ -27,3 +28,5 @@ When comparing results, record the covered inputs, integer semantics, preconditi
 This starter edition covers independently developed tools. The broader [Awesome Provable](https://github.com/stuff-of-awe/awesome-provable) includes proof assistants, projects, books and courses. [Awesome Ada](https://github.com/ohenley/awesome-ada) covers the wider Ada ecosystem. For checking a proof artifact, see [Awesome Proof Checking](https://github.com/stuff-of-awe/awesome-proof-checking). These collections were reviewed for overlap on 30 November 2026.
 
 Sources and descriptions reviewed on 30 November 2026. The exercise is an upstream example and has yet to be execution-tested by this collection. Community curators are welcome. Suggest a correction or a tool with a canonical reference, a worked example and the limits of its claim through the [issue tracker](https://github.com/stuff-of-awe/awesome-program-verification/issues). See the [Stuff of Awe curation policy](https://github.com/stuff-of-awe/.github/blob/main/docs/collections/MAINTENANCE.adoc).
+
+The original guide text is available under [CC BY-SA 4.0](LICENSE). Linked projects retain their own licences.
