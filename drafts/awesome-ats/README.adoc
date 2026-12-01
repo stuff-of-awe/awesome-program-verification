@@ -1,0 +1,205 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Awesome ATS
+
+A curated list of resources for ATS, a statically typed language whose types
+can be dependent and linear and whose proofs are written in the language
+itself. Choose an entry by what you want to do: learn the language, check a
+numeric or memory property in types, export constraints to an SMT solver, or
+read the research behind it.
+
+NOTE: This is a draft. It lives in `awesome-program-verification` under
+`drafts/awesome-ats/` until `stuff-of-awe/awesome-ats` exists. The review notes at the end say how each class of
+link was checked and what could not be.
+
+== Contents
+
+* link:#the-language[The language]
+* link:#compiler-and-checker[Compiler and checker]
+* link:#extsolve-and-smt[Extsolve and SMT]
+* link:#libraries[Libraries]
+* link:#editors-and-tooling[Editors and tooling]
+* link:#books-tutorials-and-papers[Books, tutorials and papers]
+* link:#notable-uses[Notable uses]
+* link:#community[Community]
+* link:#review-notes[Review notes]
+
+== The language
+
+* https://www.ats-lang.org/[ATS home page] - The official site. It redirects
+to Hongwei Xi's page at Boston University.
+* https://www.cs.bu.edu/~hwxi/atslangweb/Papers.html[ATS papers page] - The
+research behind ATS: Applied Type System as a framework, and programming with
+theorem-proving.
+
+=== ATS2 (Postiats)
+
+ATS2 is the current released implementation. It supports dependent types,
+linear types, and proofs written as ordinary ATS code (`dataprop`, `prfun`)
+that are erased after type-checking, so verified code runs as plain code.
+
+* https://github.com/githwxi/ATS-Postiats[ATS-Postiats] - The ATS2 compiler,
+prelude, libraries and examples.
+* http://ats-lang.github.io/FROZEN000/DOCUMENT/INT2PROGINATS/HTML/INT2PROGINATS-BOOK-onechunk.html[Introduction to Programming in ATS]
+- Covers dependent types, linear types and programming with theorem-proving.
+
+=== ATS3 (Xanadu)
+
+* https://github.com/githwxi/ATS-Xanadu[ATS-Xanadu] - ATS3. Its README
+describes it as "an attempt to greatly improve upon ATS2" and says ATS3 is
+available for testing. There is no separate ATS3 page on the official site, so
+the repository README is the reference. Treat it as in development.
+* https://github.com/githwxi/XATSHOME[XATSHOME] - The installation
+instructions that the ATS-Xanadu README points to.
+
+== Compiler and checker
+
+ATS2 is used through `patscc` (a wrapper) and `patsopt` (the checker and
+C code generator). The official Resources page describes both.
+
+* https://www.cs.bu.edu/~hwxi/atslangweb/Downloads.html[Downloads and
+installation] - Requirements, source builds and packages for ATS2.
+* https://www.cs.bu.edu/~hwxi/atslangweb/Resources.html[Resources] - The
+ATS toolkit (`atscc`, `atsopt`, `pats2xhtml`, `atscc2js`) and links to
+on-line browsing of the sources.
+* https://www.cs.bu.edu/~hwxi/atslangweb/Patsoptaas.html[Patsoptaas] - An
+on-line page with Patsopt2js, Evaluate and EvalJS controls for running ATS
+code in a browser.
+* https://hub.docker.com/r/dockerhwxi/ats2/[dockerhwxi/ats2] - Docker images for
+various versions of ATS/Postiats, listed on the official Resources page. The
+images were not inspected.
+
+== Extsolve and SMT
+
+By default `patsopt` solves constraints itself. `patsopt -tc
+--constraint-export` instead writes them in JSON format, and the extsolve
+tools read that format. All three tools are under `contrib/` in the
+ATS-Postiats repository.
+
+* https://github.com/githwxi/ATS-Postiats/tree/master/contrib/ATS-extsolve[ATS-extsolve]
+- Solving ATS constraints with external SMT solvers. Its README credits
+earlier work by Will Blair.
+* https://github.com/githwxi/ATS-Postiats/tree/master/contrib/ATS-extsolve-z3[ATS-extsolve-z3]
+- Builds `patsolve_z3`, which solves the exported constraints with Z3.
+* https://github.com/githwxi/ATS-Postiats/tree/master/contrib/ATS-extsolve-smt2[ATS-extsolve-smt2]
+- Builds `patsolve_smt2`, which generates the constraints in SMT-LIB 2 format.
+* https://github.com/Z3Prover/z3[Z3] - The solver that `patsolve_z3` uses.
+* https://smt-lib.org/[SMT-LIB] - The standard that the smt2 tool targets.
+
+== Libraries
+
+* http://ats-lang.github.io/FROZEN000/DOCUMENT/ATS-Postiats/prelude/HTML/ATSPRE_all_in_one.html[ATSPRE
+(prelude)] - The template-based standard prelude.
+* http://ats-lang.github.io/FROZEN000/DOCUMENT/ATS-Postiats/libats/HTML/ATSLIB_libats_all_in_one.html[libats]
+- Data structures, often in both a functional and a linear form.
+* http://ats-lang.github.io/FROZEN000/DOCUMENT/ATS-Postiats/libats/ML/HTML/ATSLIB_libats_ML_all_in_one.html[libats/ML]
+- ML-style libraries.
+* http://ats-lang.github.io/FROZEN000/DOCUMENT/ATS-Postiats/libats/libc/HTML/ATSLIB_libats_libc_all_in_one.html[libats/libc]
+- Bindings to the C library.
+* https://github.com/githwxi/ATS-Postiats-contrib[ATS-Postiats-contrib] -
+Packages contributed to ATS2, mostly under the BSD licence.
+* https://www.cs.bu.edu/~hwxi/atslangweb/Libraries.html[Libraries page] - The
+official overview of the library families.
+
+== Editors and tooling
+
+* https://github.com/githwxi/ATS-Postiats/tree/master/utils/emacs[Emacs modes]
+- `ats2-mode.el`, `flycheck-ats2.el` and `flymake-ats2.el` in the compiler
+repository.
+* https://github.com/bbarker/IntelliJATS[IntelliJATS] - An ATS plugin for
+IntelliJ IDEA, listed on the official Resources page.
+* https://github.com/steinwaywhw/ats-mode-sublimetext[ats-mode-sublimetext] -
+An ATS syntax highlighter for Sublime Text 2/3, listed on the official
+Resources page.
+* https://github.com/Hibou57/ats2-language-support[ats2-language-support] -
+ATS2 language support and integration for Linux with Freedesktop and
+GtkSourceView, listed on the official Resources page.
+
+== Books, tutorials and papers
+
+=== Books and tutorials
+
+* http://ats-lang.github.io/FROZEN000/DOCUMENT/INT2PROGINATS/PDF/main.pdf[Introduction
+to Programming in ATS] (PDF) - The main book.
+* http://ats-lang.github.io/FROZEN000/DOCUMENT/ATS2TUTORIAL/HTML/ATS2TUTORIAL-BOOK-onechunk.html[A
+Tutorial on Programming Features in ATS] - Features such as templates,
+effectful programming and interaction with C.
+* http://ats-lang.github.io/FROZEN000/DOCUMENT/ATS2FUNCRASH/HTML/book1.html[A
+Crash into Functional Programming via ATS] - A functional-programming entry
+point.
+* https://www.cs.bu.edu/~hwxi/atslangweb/Documents.html[Documents page] - All
+of the official books in HTML and PDF.
+* https://bluishcoder.co.nz/tags/ats/index.html[Bluish Coder articles on ATS]
+- A series of articles on programming features of ATS by Chris Double, listed
+on the official Resources page.
+
+* https://github.com/ats-lang/ATS-CodeBook[ATS-CodeBook] - Miscellaneous
+practical examples written in ATS by Hongwei Xi, per the official Resources
+page.
+
+=== Papers
+
+* https://www.cs.bu.edu/~hwxi/atslangweb/MYDATA/ATSfoundation.pdf[ATS: An
+approach to practical programming with theorem-proving] - Applied Type System
+as a framework for type systems.
+* https://www.cs.bu.edu/~hwxi/atslangweb/MYDATA/DML-jfp07.pdf[Dependent ML]
+- An approach to practical programming with dependent types.
+* https://www.cs.bu.edu/~hwxi/atslangweb/MYDATA/GRDT-popl03.pdf[Guarded
+Recursive Datatype Constructors] - POPL 2003.
+* https://www.cs.bu.edu/~hwxi/atslangweb/MYDATA/Xanadu-lics00.pdf[Imperative
+Programming with Dependent Types] - The original Xanadu language design.
+* https://www.cs.bu.edu/~hwxi/atslangweb/MYDATA/CPwTP-icfp05.pdf[Combining
+Programming with Theorem-Proving] - Letting the programmer supply proofs
+instead of restricting the constraint language.
+* https://www.cs.bu.edu/~hwxi/atslangweb/MYDATA/SPPSV-padl05.pdf[Safe
+Programming with Pointers through Stateful Views] - Safe pointer use with
+views.
+* https://www.cs.bu.edu/~hwxi/atslangweb/MYDATA/VsTsVTs-2018-10-28.pdf[To
+Memory Safety through Proofs] - Listed on the official Papers page.
+
+== Notable uses
+
+* The ATS2 compiler (ATS-Postiats, listed above) - Its README says the code
+base of more than 180,000 lines is nearly all written in ATS1.
+* https://github.com/githwxi/ATS-Postiats/tree/master/doc/EXAMPLE/ATSLF[ATS/LF
+examples] - Proofs in ATS: the pigeonhole principle, Yoneda lemma,
+cut-elimination and more.
+* https://github.com/metadatastician/stapeln[stapeln] - A public repository
+of the same owner that contains ATS2 sources (`cerro-torre/verification/ats/`
+and `tools/ats-shadow/`). Its own proof backlog records that those files were
+never verified because no ATS2 toolchain was available there. List it as a use
+of ATS, not as a verified one.
+
+== Community
+
+* https://groups.google.com/g/ats-lang-users[ats-lang-users] - The user forum.
+* https://sourceforge.net/projects/ats-lang/lists/ats-lang-users[Mailing list
+archive on SourceForge] - Linked from the official Community page.
+* http://jats-ug.metasepi.org/[JATS-UG] - The Japan ATS User Group.
+* https://www.cs.bu.edu/~hwxi/atslangweb/Community.html[Community page] - The
+official list of forums, IRC (`##ats`) and the wiki.
+
+== Review notes
+
+* Checked on 2026-12-01. Links that are not on github.com were fetched live
+and returned HTTP 200 after redirects.
+* The review environment's proxy returns 403 for github.com web pages, so
+GitHub links were confirmed by cloning or `git ls-remote` and by checking that
+the linked paths exist in the clone. They have not had an HTTP 200 check.
+* Excluded because they could not be verified: the ATS subreddit and the
+StackOverflow `ats` tag (both returned 403 to automated requests), the
+`ats-lang-devel` forum (it required access), the ATS wiki on GitHub (403),
+and the `webchat.freenode.net` link on the official Community page, which was
+not checked.
+* Excluded because they are broken: the `ats-lang.sourceforge.net` document
+paths and the non-`FROZEN000` `ats-lang.github.io` document paths listed on
+the official Documents and Libraries pages now return 404.
+* `grip-off-merchant` was not reachable without credentials and is not listed.
+* ATS2 was not built or run for this list. A from-source build was refused by
+the sandbox's permission classifier. No claim here depends on running it.
+
+== Contributing
+
+See link:GOVERNANCE.adoc[GOVERNANCE.adoc] and link:MAINTAINERS[MAINTAINERS].
+A suggestion needs a canonical link, a one-line description of what it is and
+how you checked it. Linked projects retain their own licences. The text of this
+list is available under link:LICENSES/CC-BY-SA-4.0.txt[CC BY-SA 4.0].
