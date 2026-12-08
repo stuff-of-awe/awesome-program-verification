@@ -18,6 +18,23 @@ A field guide to checking the behaviour of real programs against explicit contra
 
 Pearlite is Creusot's contract language. Verus has its own specification and proof language. Kani and Aeneas answer related questions by different methods. In ATS2, proofs are ordinary ATS code (`dataprop`, `prfun`) that the compiler erases after type-checking, and the solver tools `patsolve_z3` and `patsolve_smt2` live under `contrib/` in the ATS-Postiats repository. ATS3 is under separate development in the [ATS-Xanadu repository](https://github.com/githwxi/ATS-Xanadu), which describes itself as an attempt to improve on ATS2.
 
+## Verification tools by proof obligation
+
+Resource review, 8 December 2026.
+
+- [Stainless](https://github.com/epfl-lara/stainless) — Follow a Scala contract through verification and inspect the language fragment used by the example.
+- [Imandra](https://docs.imandra.ai/) — Choose a documented model, identify its conjecture and follow how the reasoning engine presents an obligation or counterexample.
+- [ECHIDNA TypedWasm](https://github.com/hyperpolymath/echidna/blob/2d29c3627fa2ce2a0b38bf7fe2fed917275c61c8/src/rust/provers/typed_wasm.rs) — From the same estate as this guide. Inspect the adapter that translates the local structural analysis into ECHIDNA goals. Its source documents the analysis boundary.
+- [CBMC](https://www.cprover.org/cbmc/) — Check a C assertion with an explicit loop-unwinding bound and inspect the unwinding obligations.
+- [SeaHorn](https://seahorn.github.io/) — Follow how an LLVM program is encoded for a verification backend and record the selected memory model.
+- [Viper](https://www.pm.inf.ethz.ch/research/viper.html) — Read a permission-based specification and identify the frontend encoding and backend used to check it.
+- [KeY](https://www.key-project.org/) — Follow a Java contract into a dynamic-logic proof and inspect any assumptions left open.
+- [GPUVerify](https://github.com/mc-imperial/gpuverify) — Read the kernel examples for race and barrier checks and record the supported frontend and environment.
+- [Faial](https://gitlab.com/umb-svl/faial-artifact-journal) — Use the authors' artifact to study data-race analysis of a GPU kernel and the scope of its memory-access model.
+- [Cameleer](https://github.com/ocaml-gospel/cameleer) — Follow a Gospel specification through the OCaml-to-Why3 verification pipeline.
+- [Boogie](https://github.com/boogie-org/boogie) — Inspect an intermediate verification program and distinguish the frontend's translation obligations from the backend's solver result.
+- [AProVE](https://aprove.informatik.rwth-aachen.de/) — Choose a supported input language and inspect the termination argument for that program or rewrite system.
+
 ## Work through one contract
 
 The [OpenJML tutorial](https://www.openjml.org/tutorial/) supplies a small Java method and a static-check command for `T_ensures1.java`. Run the upstream example unchanged, then change the returned value while keeping its postcondition. Save the source revision, command, tool version and both outcomes. Identify the input that distinguishes the two versions. The same exercise works with the [Creusot guide](https://guide.creusot.rs/) once you have a Rust example and a Pearlite postcondition.
